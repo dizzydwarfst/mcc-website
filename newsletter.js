@@ -6,8 +6,9 @@
  * scheduled post simply starts appearing once its date passes.
  *
  * Post bodies arrive as HTML the portal has already reduced to an allow-list
- * (paragraphs, headings, lists, quotes, links). Everything else — titles,
- * summaries, dates — is set as text.
+ * (paragraphs, headings, lists, quotes, links); sanitizedBody() rebuilds it
+ * from the same list again before it touches the page. Everything else —
+ * titles, summaries, dates — is set as text.
  */
 (function initMccBlog() {
     'use strict';
@@ -49,6 +50,56 @@
         } finally {
             if (timer) clearTimeout(timer);
         }
+    }
+
+    // Second line of defence for post bodies. The portal already allow-lists
+    // the HTML on every save and every read; this rebuilds it here from the
+    // same short list anyway, so a portal bug can never put script, styles,
+    // event handlers or unexpected links on the public site. DOMParser builds
+    // an inert document: nothing in it runs or loads while it is walked.
+    const BODY_TAGS = new Set(['P', 'BR', 'DIV', 'SPAN', 'H2', 'H3', 'H4', 'B', 'STRONG',
+        'I', 'EM', 'U', 'UL', 'OL', 'LI', 'A', 'BLOCKQUOTE']);
+    const DROP_WITH_CONTENT = new Set(['SCRIPT', 'STYLE', 'TEMPLATE', 'IFRAME', 'OBJECT',
+        'EMBED', 'NOSCRIPT', 'TEXTAREA', 'TITLE', 'SVG', 'MATH']);
+
+    function safeHref(value) {
+        try {
+            const url = new URL(String(value || ''), window.location.href);
+            return ['http:', 'https:', 'mailto:'].includes(url.protocol) ? url.href : '';
+        } catch (_) { return ''; }
+    }
+
+    function copyAllowed(source, target) {
+        source.childNodes.forEach((node) => {
+            if (node.nodeType === Node.TEXT_NODE) {
+                target.appendChild(document.createTextNode(node.textContent));
+                return;
+            }
+            if (node.nodeType !== Node.ELEMENT_NODE) return;
+            const tag = node.tagName.toUpperCase();
+            if (DROP_WITH_CONTENT.has(tag)) return;
+            if (!BODY_TAGS.has(tag)) {
+                copyAllowed(node, target); // keep the words, lose the element
+                return;
+            }
+            const clean = document.createElement(tag.toLowerCase());
+            if (tag === 'A') {
+                const href = safeHref(node.getAttribute('href'));
+                if (href) clean.setAttribute('href', href);
+                const title = node.getAttribute('title');
+                if (title) clean.setAttribute('title', title);
+            }
+            copyAllowed(node, clean);
+            target.appendChild(clean);
+        });
+    }
+
+    function sanitizedBody(html) {
+        const fragment = document.createDocumentFragment();
+        if (!html || typeof DOMParser !== 'function') return fragment;
+        const parsed = new DOMParser().parseFromString(String(html), 'text/html');
+        copyAllowed(parsed.body, fragment);
+        return fragment;
     }
 
     function el(tag, className, text) {
@@ -290,7 +341,7 @@
             nodes.push(figure);
         }
         const body = el('div', 'blog-article-body');
-        body.innerHTML = post.content_html || '';
+        body.appendChild(sanitizedBody(post.content_html));
         body.querySelectorAll('a[href^="http"]').forEach((link) => {
             if (link.hostname !== window.location.hostname) {
                 link.target = '_blank';
