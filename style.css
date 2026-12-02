@@ -9974,7 +9974,8 @@ body.engagement-modal-open {
     color: #5b6b63;
     padding: 2rem 0;
 }
-.blog-card { padding-top: 0; }
+/* Only a cover image runs edge to edge; otherwise the card keeps its normal top padding. */
+.blog-card.has-cover { padding-top: 0; }
 .blog-card .news-card-accent { z-index: 1; }
 .blog-card-cover-link {
     display: block;
@@ -9990,10 +9991,6 @@ body.engagement-modal-open {
     transition: transform 0.5s ease;
 }
 .blog-card:hover .blog-card-cover { transform: scale(1.04); }
-.blog-card > .blog-card-category:first-of-type,
-.blog-card > .blog-card-date:first-of-type { margin-top: 2rem; }
-.blog-card-cover-link + .blog-card-category,
-.blog-card-cover-link + .blog-card-date { margin-top: 0; }
 .blog-card-category {
     align-self: flex-start;
     font-size: 0.72rem;

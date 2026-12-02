@@ -137,6 +137,7 @@
             link.setAttribute('aria-hidden', 'true');
             link.appendChild(cover);
             article.appendChild(link);
+            article.classList.add('has-cover');
         }
         if (post.category) article.appendChild(el('span', 'blog-card-category', post.category));
         article.appendChild(el('div', 'blog-card-date', metaLine(post)));
