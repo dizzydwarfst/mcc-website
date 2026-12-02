@@ -931,6 +931,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
+            // Newsletter lives at the end of the About MCC menu.
+            const aboutDropdown = [...navigation.querySelectorAll('.nav-dropdown')]
+                .find((dropdown) => [...dropdown.querySelectorAll(':scope > a[href]')]
+                    .some((candidate) => cleanPath(candidate.getAttribute('href')) === '/about'));
+            const aboutMenu = aboutDropdown?.querySelector(':scope > .dropdown-content');
+            if (aboutMenu && ![...aboutMenu.querySelectorAll('a[href]')]
+                .some((candidate) => cleanPath(candidate.getAttribute('href')) === '/newsletter')) {
+                const language = document.body.dataset.lang === 'fr' ? 'fr' : 'en';
+                const newsletterLink = document.createElement('a');
+                newsletterLink.href = '/newsletter';
+                newsletterLink.setAttribute('data-i18n', 'common.nav_newsletter');
+                newsletterLink.textContent = window.MCC_TRANSLATIONS?.common?.nav_newsletter?.[language] || 'Newsletter';
+                if (/^\/newsletter(\/|-post|\.html|$)/.test(window.location.pathname)) {
+                    newsletterLink.setAttribute('aria-current', 'page');
+                }
+                aboutMenu.appendChild(newsletterLink);
+            }
+
             let link = [...navigation.querySelectorAll('a[href]')]
                 .find((candidate) => cleanPath(candidate.getAttribute('href')) === '/events');
             if (!link) {
@@ -944,6 +962,22 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             const navigationItem = link.parentElement === navigation ? link : link.closest('.nav-dropdown') || link;
             navigation.appendChild(navigationItem);
+        });
+
+        // Footer "Explore MCC" list: add the newsletter after About MCC.
+        document.querySelectorAll('.footer-links ul').forEach((list) => {
+            const about = [...list.querySelectorAll('a[href]')]
+                .find((candidate) => cleanPath(candidate.getAttribute('href')) === '/about');
+            if (!about || [...list.querySelectorAll('a[href]')]
+                .some((candidate) => cleanPath(candidate.getAttribute('href')) === '/newsletter')) return;
+            const item = document.createElement('li');
+            const footerLink = document.createElement('a');
+            footerLink.href = '/newsletter';
+            footerLink.setAttribute('data-i18n', 'common.footer_news_newsletter');
+            const language = document.body.dataset.lang === 'fr' ? 'fr' : 'en';
+            footerLink.textContent = window.MCC_TRANSLATIONS?.common?.footer_news_newsletter?.[language] || 'News & Newsletter';
+            item.appendChild(footerLink);
+            about.closest('li')?.after(item);
         });
 
         document.querySelectorAll('.footer-bottom').forEach((footerBottom) => {

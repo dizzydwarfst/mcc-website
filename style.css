@@ -9948,3 +9948,193 @@ body.engagement-modal-open {
         margin-top: 0.3rem;
     }
 }
+
+/* ───────────── Blog (/blog and /blog/:slug) ─────────────
+   Posts come from the MCC Portal's Website Blog. The listing reuses the
+   archive card (.news-card / .year-btn); these rules add covers, the featured
+   post and the article page. */
+.blog-shell .section-surface {
+    display: grid;
+    gap: 2rem;
+}
+.blog-shell .year-filter-bar {
+    justify-content: flex-start;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.blog-shell .newsletter-grid {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+.blog-status {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #5b6b63;
+    padding: 2rem 0;
+}
+.blog-card { padding-top: 0; }
+.blog-card .news-card-accent { z-index: 1; }
+.blog-card-cover-link {
+    display: block;
+    margin: 0 -1.5rem 1.25rem;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--light-gray);
+}
+.blog-card-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.blog-card:hover .blog-card-cover { transform: scale(1.04); }
+.blog-card > .blog-card-category:first-of-type,
+.blog-card > .blog-card-date:first-of-type { margin-top: 2rem; }
+.blog-card-cover-link + .blog-card-category,
+.blog-card-cover-link + .blog-card-date { margin-top: 0; }
+.blog-card-category {
+    align-self: flex-start;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-teal);
+    margin-bottom: 0.4rem;
+}
+.blog-card-date {
+    font-size: 0.85rem;
+    color: #6b7b73;
+    margin-bottom: 0.6rem;
+}
+.blog-card .news-card-title { font-size: 1.2rem; }
+.blog-card-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+.blog-card-title-link:hover,
+.blog-card-title-link:focus-visible { color: var(--deep-green); text-decoration: underline; }
+.blog-more { text-align: center; }
+
+.blog-featured-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 18px 45px rgba(6, 24, 16, 0.08);
+    color: inherit;
+    text-decoration: none;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.blog-featured-card:hover { transform: translateY(-4px); box-shadow: 0 24px 56px rgba(6, 24, 16, 0.14); }
+.blog-featured-card.no-cover { grid-template-columns: 1fr; border-top: 8px solid var(--accent-gold); }
+.blog-featured-cover {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    object-fit: cover;
+}
+.blog-featured-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2.5rem;
+}
+.blog-featured-body .section-kicker { align-self: flex-start; }
+.blog-featured-title {
+    font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+    line-height: 1.2;
+    color: var(--deep-green-dark);
+    margin: 0;
+}
+.blog-featured-excerpt { color: #4a5a52; line-height: 1.7; margin: 0; }
+
+.blog-post-page { padding: calc(var(--header-offset) + 2.5rem) 5% 5rem; }
+.blog-article {
+    max-width: var(--narrow-max-width);
+    margin: 0 auto;
+}
+.blog-article-header { display: grid; gap: 1rem; justify-items: start; margin-bottom: 2rem; }
+.blog-back {
+    color: var(--accent-teal);
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+.blog-back:hover { text-decoration: underline; }
+.blog-article-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    color: var(--deep-green-dark);
+    margin: 0;
+}
+.blog-article-meta { color: #6b7b73; margin: 0; }
+.blog-article-figure { margin: 0 0 2.5rem; }
+.blog-article-cover {
+    width: 100%;
+    border-radius: 20px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    box-shadow: 0 18px 45px rgba(6, 24, 16, 0.1);
+}
+.blog-article-body {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    box-shadow: 0 18px 45px rgba(6, 24, 16, 0.06);
+    font-size: 1.08rem;
+    line-height: 1.8;
+    color: #2a3530;
+}
+.blog-article-body > :first-child { margin-top: 0; }
+.blog-article-body > :last-child { margin-bottom: 0; }
+.blog-article-body p { margin: 0 0 1.25rem; }
+.blog-article-body h2 { font-size: 1.6rem; color: var(--deep-green-dark); margin: 2.25rem 0 1rem; line-height: 1.3; }
+.blog-article-body h3 { font-size: 1.25rem; color: var(--deep-green-dark); margin: 1.75rem 0 0.75rem; }
+.blog-article-body h4 { font-size: 1.08rem; color: var(--deep-green-dark); margin: 1.5rem 0 0.5rem; }
+.blog-article-body ul,
+.blog-article-body ol { margin: 0 0 1.25rem; padding-left: 1.5rem; }
+.blog-article-body li { margin-bottom: 0.4rem; }
+.blog-article-body a { color: var(--accent-teal); text-decoration: underline; }
+.blog-article-body blockquote {
+    margin: 1.75rem 0;
+    padding: 0.5rem 0 0.5rem 1.25rem;
+    border-left: 4px solid var(--accent-gold);
+    font-style: italic;
+    color: #3d4b44;
+}
+.blog-neighbours {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+.blog-neighbour {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.25rem 1.5rem;
+    background: #ffffff;
+    border-radius: 16px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 10px 30px rgba(6, 24, 16, 0.06);
+}
+.blog-neighbour.newer { grid-column: 2; text-align: right; }
+.blog-neighbour:hover .blog-neighbour-title { color: var(--accent-teal); }
+.blog-neighbour-label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6b7b73; }
+.blog-neighbour-title { font-weight: 600; color: var(--deep-green-dark); }
+
+@media (max-width: 900px) {
+    .blog-featured-card { grid-template-columns: 1fr; }
+    .blog-featured-cover { min-height: 0; aspect-ratio: 16 / 9; }
+    .blog-featured-body { padding: 1.75rem; }
+}
+@media (max-width: 640px) {
+    .blog-neighbours { grid-template-columns: 1fr; }
+    .blog-neighbour.newer { grid-column: auto; text-align: left; }
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="News and stories from Metropolitan Community College in Vancouver.">
+    <title>Newsletter - Metropolitan Community College</title>
+    <link rel="stylesheet" href="/style.css">
+        <!-- Outfit carries the wordmark, whose line-by-line alignment depends on its
+         exact metrics; preconnecting shortens the window where a fallback face
+         renders instead. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" integrity="sha384-3B6NwesSXE7YJlcLI9RpRqGf2p/EgVH8BgoKTaUrmKNDkHPStTQ3EyoYjCGXaOTS" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+    <header class="solid-header sticky">
+        <div class="header-top">
+            <div class="header-top-inner">
+                <div class="portal-logins">
+                    <a href="#" class="btn-top-portal" data-portal-open="student"><i class="fas fa-right-to-bracket"></i> <span data-i18n="common.topbar_portal">MCC Portal</span></a>
+                    <a href="/contact.html" class="btn-top-link" data-i18n="common.topbar_contact">Contact</a>
+                    <a href="/apply-for-admissions" class="btn-top-link" data-i18n="common.topbar_apply">Apply</a>
+                </div>
+            </div>
+        </div>
+        <div class="header-main">
+            <div class="header-main-inner">
+                <div class="logo-container">
+                    <a href="/index.html" class="logo-link">
+                        <span class="mcc-logo"><img src="/assets/mcc-logo-outlined.png" alt="Metropolitan Community College logo"></span>
+                        <span class="logo-text"><span class="logo-line logo-line-1">Metropolitan</span><span class="logo-line logo-line-2">Community</span><span class="logo-line logo-line-3">College</span></span>
+                    </a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+                <nav class="main-nav" role="navigation">
+                    <div class="nav-dropdown">
+                        <a href="/about.html" class="nav-dropdown-toggle"><span data-i18n="common.nav_about">About MCC</span> <i class="fas fa-chevron-down nav-chevron"></i></a>
+                        <div class="dropdown-content">
+                            <a href="/about.html" data-i18n="common.nav_about_overview">About Overview</a>
+                            <a href="/mission-statement.html" data-i18n="common.nav_mission">Mission Statement</a>
+                            <a href="/mcc-advantage.html" data-i18n="common.nav_advantage">MCC Advantage</a>
+                            <a href="/policies.html" data-i18n="common.nav_policies">Policies</a>
+                            <a href="/alumni.html" data-i18n="common.nav_alumni">Alumni</a>
+                            <a href="/agent-cooperation.html" data-i18n="common.nav_agent_coop">Agent Cooperation</a>
+                        </div>
+                    </div>
+                    <div class="nav-dropdown">
+                        <a href="/programs.html" class="nav-dropdown-toggle"><span data-i18n="common.nav_programs">Programs</span> <i class="fas fa-chevron-down nav-chevron"></i></a>
+                        <div class="dropdown-content">
+                            <div class="nav-submenu-item">
+                                <a href="/programs-microcredentials.html" class="nav-submenu-toggle"><span data-i18n="common.nav_micro">Micro Certificate Programs</span> <i class="fas fa-chevron-right submenu-chevron"></i></a>
+                                <div class="nav-submenu">
+<!-- M6 HIDDEN (temporarily): AI, Caregiver (Senior/Infant) & Video micro-credentials
+                                    <a href="/program-ai.html" data-i18n="common.nav_program_ai">Next-Gen Applied AI Mastery</a>
+                                    <a href="/program-caregiver-senior.html" data-i18n="common.nav_program_caregiver_senior">Caregiver &mdash; Senior</a>
+                                    <a href="/program-caregiver-infant.html" data-i18n="common.nav_program_caregiver_infant">Caregiver &mdash; Infant</a>
+                                    <a href="/program-video.html" data-i18n="common.nav_program_video">Video Content Creation and Social Media Management</a>
+                                    -->
+                                    <a href="/program-business-communications.html" data-i18n="common.nav_program_business">Business Communication</a>
+                                </div>
+                            </div>
+<!-- M6 HIDDEN (temporarily): ESL & French programs
+                            <a href="/programs-esl.html" data-i18n="common.nav_esl">English (ESL) Programs</a>
+                            <div class="nav-submenu-item">
+                                <a href="/programs-french.html" class="nav-submenu-toggle"><span data-i18n="common.nav_french">French Programs</span> <i class="fas fa-chevron-right submenu-chevron"></i></a>
+                                <div class="nav-submenu">
+                                    <a href="/programs-french-language.html" data-i18n="common.nav_french_language">French as a Second Language (FSL)</a>
+                                    <a href="/programs-french-tcf.html" data-i18n="common.nav_french_tcf">Test Preparation (TCF &amp; TEF)</a>
+                                </div>
+                            </div>
+                            -->
+                            <div class="nav-submenu-item">
+                                <a href="/programs-diploma.html" class="nav-submenu-toggle"><span data-i18n="common.nav_diploma">Diploma Programs</span> <i class="fas fa-chevron-right submenu-chevron"></i></a>
+                                <div class="nav-submenu">
+                                    <a href="/program-esports.html" data-i18n="common.nav_program_esports">International Esports Management Diploma</a>
+                                    <a href="/program-hospitality.html" data-i18n="common.nav_program_hospitality">Hospitality Operations Diploma</a>
+                                    <a href="/program-global-hospitality.html" data-i18n="common.nav_program_global_hosp">Global Management in Hospitality Diploma</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="nav-dropdown">
+                        <a href="/admissions.html" class="nav-dropdown-toggle"><span data-i18n="common.nav_admissions">Admissions</span> <i class="fas fa-chevron-down nav-chevron"></i></a>
+                        <div class="dropdown-content">
+                            <a href="/admissions.html" data-i18n="common.nav_admissions_overview">Admissions Overview</a>
+                            <a href="/admission-procedure.html" data-i18n="common.nav_admission_procedure">Admission Procedure</a>
+                            <a href="/admission-requirements.html" data-i18n="common.nav_admission_requirements">Admission Requirements</a>
+                            <a href="/tuition-fees.html" data-i18n="common.nav_tuition">Tuition, Fees & Payments</a>
+                            <a href="/international-students.html" data-i18n="common.nav_international">International Students</a>
+                            <a href="/apply-for-admissions" data-i18n="common.nav_apply">Apply for Admissions</a>
+                        </div>
+                    </div>
+                    <div class="nav-dropdown">
+                        <a href="/student-life.html" class="nav-dropdown-toggle"><span data-i18n="common.nav_student_life">Student Support</span> <i class="fas fa-chevron-down nav-chevron"></i></a>
+                        <div class="dropdown-content">
+                            <a href="/student-life.html" data-i18n="common.nav_student_life_hub">Student Life Hub</a>
+                            <a href="/academic-calendar.html" data-i18n="common.nav_academic_calendar">Academic Calendar</a>
+                            <a href="/academic-support.html" data-i18n="common.nav_academic_support">Academic Support</a>
+                            <a href="/career-services.html" data-i18n="common.nav_career_services">Career Services</a>
+                            <a href="/financial-aid.html" data-i18n="common.nav_financial_aid">Financial Aid</a>
+                            <a href="/housing.html" data-i18n="common.nav_housing">Housing</a>
+                            <a href="/health-safety.html" data-i18n="common.nav_health_safety">Health &amp; Safety</a>
+                            <a href="/arrival-in-canada.html" data-i18n="common.nav_arrival">Arrival in Canada</a>
+                            <a href="/living-in-vancouver.html" data-i18n="common.nav_living_vancouver">Living in Vancouver</a>
+                            <a href="/community-integration.html" data-i18n="common.nav_community">Community Integration</a>
+                            <a href="/document-services.html" data-i18n="common.nav_order_document">Order Document</a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-main blog-post-page">
+        <article class="blog-article" id="blog-article" aria-live="polite">
+            <header class="blog-article-header">
+                <a href="/newsletter" class="blog-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> All newsletters</a>
+                <p class="blog-status" id="blog-article-status">Loading post&hellip;</p>
+            </header>
+        </article>
+    </main>
+
+    <footer id="contact" class="site-footer">
+        <div class="footer-grid reveal">
+            <div class="footer-brand">
+                <a href="/index.html" class="footer-brand-logo"><span class="mcc-logo large"><img src="/assets/mcc-logo-outlined.png" alt="Metropolitan Community College logo"></span><span class="logo-text footer-logo-text"><span class="logo-line logo-line-1">Metropolitan</span><span class="logo-line logo-line-2">Community</span><span class="logo-line logo-line-3">College</span></span></a>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="common.footer_quick_links">Quick Links</h4>
+                <ul>
+                    <li><a href="/admissions.html" data-i18n="common.nav_admissions">Admissions</a></li>
+                    <li><a href="/international-students.html" data-i18n="common.nav_international">International Students</a></li>
+                    <li><a href="/career-services.html" data-i18n="common.nav_career_services">Career Services</a></li>
+                    <li><a href="/alumni.html" data-i18n="common.nav_alumni">Alumni</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="common.footer_explore">Explore MCC</h4>
+                <ul>
+                    <li><a href="/programs.html" data-i18n="common.nav_programs">Programs</a></li>
+                    <!-- M6 HIDDEN (temporarily): <li><a href="/programs-esl.html" data-i18n="common.footer_esl">English as a Second Language (ESL)</a></li> -->
+                    <!-- M6 HIDDEN (temporarily): <li><a href="/programs-french.html" data-i18n="common.nav_french">French Programs</a></li> -->
+                    <li><a href="/about.html" data-i18n="common.footer_about_mcc">About MCC</a></li>
+                    <li><a href="/contact.html" data-i18n="common.footer_contact_us_link">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4 data-i18n="common.footer_contact_heading">Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> <span data-i18n="common.footer_address_line">322 Water St #100, Vancouver, BC, V6B 1B6, Canada</span></p>
+                <p><i class="fas fa-phone"></i> 604-300-3123</p>
+                <p><i class="fas fa-envelope"></i> admin@metropolitancollege.ca</p>
+                <p><i class="fas fa-clock"></i> <span data-i18n="common.footer_hours">Monday - Friday, 9:00 AM - 5:00 PM</span></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="common.footer_copyright">&copy; 2026 Metropolitan Community College. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="/translations.js"></script>
+    <!-- Loaded ahead of the deferred form handler, and without defer, so the
+         portal contract is on the page before anything that posts with it. -->
+    <script src="/portal-api.js" data-mcc-portal-api></script>
+    <script src="/form-handler.js" defer></script>
+    <script src="/script.js"></script>
+    <script src="/newsletter.js"></script>
+
+</body>
+</html>

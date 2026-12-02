@@ -10,7 +10,7 @@ window.MCC_TRANSLATIONS = {
         topbar_apply: { en: "Apply", fr: "Postuler" },
 
         // Main navigation
-        nav_about: { en: "About", fr: "À propos" },
+        nav_about: { en: "About MCC", fr: "À propos de MCC" },
         nav_about_overview: { en: "About Overview", fr: "Présentation" },
         nav_mission: { en: "Mission Statement", fr: "Énoncé de mission" },
         nav_advantage: { en: "MCC Advantage", fr: "L'avantage MCC" },
@@ -54,6 +54,8 @@ window.MCC_TRANSLATIONS = {
         nav_arrival: { en: "Arrival in Canada", fr: "Arrivée au Canada" },
         nav_living_vancouver: { en: "Living in Vancouver", fr: "Vivre à Vancouver" },
         nav_community: { en: "Community Integration", fr: "Intégration communautaire" },
+        nav_newsletter: { en: "Newsletter", fr: "Infolettre" },
+        footer_news_newsletter: { en: "News & Newsletter", fr: "Nouvelles et infolettre" },
         nav_order_document: { en: "Order Document", fr: "Commander un document" },
 
         // Common buttons / labels

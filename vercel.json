@@ -28,6 +28,10 @@
       "destination": "/event?slug=fsl-info-trial-session-september-2026"
     },
     {
+      "source": "/newsletter/:slug",
+      "destination": "/newsletter-post?slug=:slug"
+    },
+    {
       "source": "/events/:slug",
       "destination": "/event?slug=:slug"
     },
