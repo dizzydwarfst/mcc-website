@@ -66,12 +66,12 @@
   },
 
   "leadership": [
-    { "name": "Harman Li", "title": "College Director" },
-    { "name": "Kris Kubinski", "title": "Senior Educational Administrator, SEA" },
-    { "name": "Dogukan Kasoglu", "title": "Associate Director, Academic" },
-    { "name": "Jody He", "title": "Associate Director, Marketing" },
-    { "name": "Karissa Li", "title": "Office Administrator, Student Services" },
-    { "name": "Ana Lana Guerini", "title": "Program Head" }
+    { "name": "Harman Li", "title": "College Director", "category": "admin" },
+    { "name": "Kris Kubinski", "title": "Senior Educational Administrator, SEA", "category": "academic" },
+    { "name": "Dogukan Kasoglu", "title": "Associate Director, Academic", "category": "academic" },
+    { "name": "Jody He", "title": "Associate Director, Marketing", "category": "admin" },
+    { "name": "Karissa Li", "title": "Office Administrator, Student Services", "category": "admin" },
+    { "name": "Ana Lana Guerini", "title": "Program Head", "category": "academic" }
   ],
 
   "missionStatement": "At Metropolitan Community College, we are committed to equipping students with the critical thinking skills, resourcefulness and knowledge that add value to themselves, their families and the community. We bring together the latest technologies, diverse cultural backgrounds and dynamic learning environment to identify solutions to the complex global problems of the 21st Century.",
@@ -179,7 +179,7 @@
     "about": {
       "slug": "/about-us-mcc",
       "title": "About MCC",
-      "headings": ["About Us", "The MCC Story", "The MCC Campus", "Meet Our Leadership Team"],
+      "headings": ["About Us", "The MCC Story", "The MCC Campus", "The MCC Team"],
       "story": "Established in 1993, Metropolitan Community College is a Canadian post-secondary institution registered with and designated by the Private Training Institutions Regulatory Unit (PTIRU) of the Ministry of Post-Secondary Education and Future Skills in British Columbia. The College holds Designated Learning Institution (DLI #O19329963492) status from Immigration, Refugees and Citizenship Canada. International students who want to study in Canada may apply for study permits. Students in most programs can work part-time up to 20 hours weekly while studying full-time. The institution is recognized by British Columbia Education Quality Assurance (BC EQA). Programs feature small class sizes with interactive teaching. The Advisory Board regularly examines program competencies to ensure student success.",
       "campus": "Located at 100 - 322 Water Street, Vancouver, BC, the main campus occupies over 4,200 square feet including four classrooms, one seminar room, one computer lab, two offices, and a student lounge with kitchen. Both in-person and distance education are offered. Campus tours are available for prospective students.",
       "shortAbout": "Since its foundation in 1993, Metropolitan Community College has established itself as a community of learners, working in partnership with other institutes of higher education, agencies and organizations in providing affordable educational opportunities to students of all social backgrounds and different geographic locations. Courses are taught in a collegial atmosphere that fosters small class sizes for efficient instructor-student interaction."

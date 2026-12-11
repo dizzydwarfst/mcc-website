@@ -219,49 +219,66 @@
             </article>
         </section>
 
-        <section id="leadership" class="section-shell about-leadership-section">
+        <!-- The MCC Team. Staff edit it in the MCC Portal (Events > MCC Team); team.js
+             redraws both groups from the portal. The cards below are the fallback shown
+             if the portal cannot be reached. -->
+        <section id="leadership" class="section-shell about-leadership-section" data-team-section>
             <div class="section-intro reveal">
                 <span class="section-kicker" data-i18n="about.leadership_kicker">Our People</span>
-                <h2 class="section-title center" data-i18n="about.leadership_title">Meet Our Leadership Team</h2>
+                <h2 class="section-title center" data-i18n="about.leadership_title">The MCC Team</h2>
                 <p class="about-leadership-intro" data-i18n="about.leadership_intro">Meet the people who guide MCC's academic programs, student experience, and college operations.</p>
             </div>
-            <div class="leadership-grid">
-                <article class="leadership-card reveal">
-                    <div class="leadership-card-body">
-                        <h3>Harman Li</h3>
-                        <p data-i18n="about.leadership_harman_title">College Director</p>
-                    </div>
-                </article>
-                <article class="leadership-card reveal" style="transition-delay:0.08s;">
-                    <div class="leadership-card-body">
-                        <h3>Kris Kubinski</h3>
-                        <p data-i18n="about.leadership_kris_title">Senior Educational Administrator, SEA</p>
-                    </div>
-                </article>
-                <article class="leadership-card reveal" style="transition-delay:0.16s;">
-                    <div class="leadership-card-body">
-                        <h3>Dogukan Kasoglu</h3>
-                        <p data-i18n="about.leadership_dogukan_title">Associate Director, Academic</p>
-                    </div>
-                </article>
-                <article class="leadership-card reveal" style="transition-delay:0.08s;">
-                    <div class="leadership-card-body">
-                        <h3>Jody He</h3>
-                        <p data-i18n="about.leadership_jody_title">Associate Director, Marketing</p>
-                    </div>
-                </article>
-                <article class="leadership-card reveal" style="transition-delay:0.16s;">
-                    <div class="leadership-card-body">
-                        <h3>Karissa Li</h3>
-                        <p data-i18n="about.leadership_karissa_title">Office Administrator, Student Services</p>
-                    </div>
-                </article>
-                <article class="leadership-card reveal" style="transition-delay:0.24s;">
-                    <div class="leadership-card-body">
-                        <h3>Ana Lana Guerini</h3>
-                        <p data-i18n="about.leadership_ana_title">Program Head</p>
-                    </div>
-                </article>
+            <div class="team-group reveal" data-team-group="admin">
+                <h3 class="team-group-title" data-team-heading data-i18n="about.team_admin">Administration</h3>
+                <div class="leadership-grid" data-team-grid>
+                    <article class="leadership-card">
+                        <div class="leadership-card-body">
+                            <div class="leadership-avatar" aria-hidden="true"><span class="leadership-initials">HL</span></div>
+                            <h4 class="leadership-name">Harman Li</h4>
+                            <p class="leadership-role" data-i18n="about.leadership_harman_title">College Director</p>
+                        </div>
+                    </article>
+                    <article class="leadership-card">
+                        <div class="leadership-card-body">
+                            <div class="leadership-avatar" aria-hidden="true"><span class="leadership-initials">JH</span></div>
+                            <h4 class="leadership-name">Jody He</h4>
+                            <p class="leadership-role" data-i18n="about.leadership_jody_title">Associate Director, Marketing</p>
+                        </div>
+                    </article>
+                    <article class="leadership-card">
+                        <div class="leadership-card-body">
+                            <div class="leadership-avatar" aria-hidden="true"><span class="leadership-initials">KL</span></div>
+                            <h4 class="leadership-name">Karissa Li</h4>
+                            <p class="leadership-role" data-i18n="about.leadership_karissa_title">Office Administrator, Student Services</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <div class="team-group reveal" data-team-group="academic">
+                <h3 class="team-group-title" data-team-heading data-i18n="about.team_academic">Academic</h3>
+                <div class="leadership-grid" data-team-grid>
+                    <article class="leadership-card">
+                        <div class="leadership-card-body">
+                            <div class="leadership-avatar" aria-hidden="true"><span class="leadership-initials">KK</span></div>
+                            <h4 class="leadership-name">Kris Kubinski</h4>
+                            <p class="leadership-role" data-i18n="about.leadership_kris_title">Senior Educational Administrator, SEA</p>
+                        </div>
+                    </article>
+                    <article class="leadership-card">
+                        <div class="leadership-card-body">
+                            <div class="leadership-avatar" aria-hidden="true"><span class="leadership-initials">DK</span></div>
+                            <h4 class="leadership-name">Dogukan Kasoglu</h4>
+                            <p class="leadership-role" data-i18n="about.leadership_dogukan_title">Associate Director, Academic</p>
+                        </div>
+                    </article>
+                    <article class="leadership-card">
+                        <div class="leadership-card-body">
+                            <div class="leadership-avatar" aria-hidden="true"><span class="leadership-initials">AG</span></div>
+                            <h4 class="leadership-name">Ana Lana Guerini</h4>
+                            <p class="leadership-role" data-i18n="about.leadership_ana_title">Program Head</p>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
     </main>
@@ -305,5 +322,6 @@
 
     <script src="translations.js"></script>
     <script src="script.js"></script>
+    <script src="team.js"></script>
 </body>
 </html>

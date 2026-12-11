@@ -6468,6 +6468,10 @@ font[style*="background-color"] { background: transparent !important; }
     scroll-margin-top: calc(var(--header-offset) + 16px);
 }
 
+.about-leadership-section[hidden] {
+    display: none;
+}
+
 .about-leadership-intro {
     max-width: 700px;
     margin: 1.25rem auto 0;
@@ -6486,13 +6490,44 @@ font[style*="background-color"] { background: transparent !important; }
     margin: 0 auto;
 }
 
+.team-group {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+}
+
+.team-group + .team-group {
+    margin-top: 3.5rem;
+}
+
+.team-group[hidden] {
+    display: none;
+}
+
+.team-group-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 1.5rem;
+    color: var(--deep-green-dark);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.team-group-title::before,
+.team-group-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(6, 43, 26, 0.14);
+}
+
 .leadership-card {
     flex: 0 1 calc((100% - 3rem) / 3);
     min-width: 280px;
     max-width: 430px;
-    min-height: 160px;
     display: flex;
-    align-items: center;
     overflow: hidden;
     border: 1px solid rgba(6, 43, 26, 0.09);
     border-top: 4px solid var(--accent-gold);
@@ -6507,17 +6542,92 @@ font[style*="background-color"] { background: transparent !important; }
     text-align: center;
 }
 
-.leadership-card-body h3 {
-    margin-bottom: 0.45rem;
+.leadership-avatar {
+    width: 104px;
+    height: 104px;
+    margin: 0 auto 1.1rem;
+    overflow: hidden;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    background: var(--deep-green-dark);
+    box-shadow: 0 0 0 2px var(--accent-gold), 0 10px 24px rgba(8, 22, 18, 0.12);
+}
+
+.leadership-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.leadership-initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--accent-gold);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.leadership-name {
+    margin: 0 0 0.45rem;
     color: var(--deep-green-dark);
     font-size: 1.35rem;
 }
 
-.leadership-card-body p {
+.leadership-role {
     margin: 0;
     color: #53675e;
     font-size: 0.98rem;
     line-height: 1.5;
+}
+
+.leadership-bio {
+    margin-top: 1.1rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid rgba(6, 43, 26, 0.09);
+    color: #43584f;
+    font-size: 0.93rem;
+    line-height: 1.65;
+    text-align: left;
+}
+
+.leadership-bio p {
+    margin: 0;
+}
+
+.leadership-bio p + p {
+    margin-top: 0.7rem;
+}
+
+.leadership-bio.is-folded {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+    overflow: hidden;
+}
+
+.leadership-bio-toggle {
+    margin-top: 0.6rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--deep-green-dark);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.leadership-bio-toggle:hover,
+.leadership-bio-toggle:focus-visible {
+    color: #8a6d12;
 }
 
 @media (max-width: 950px) {

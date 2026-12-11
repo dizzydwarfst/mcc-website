@@ -928,7 +928,9 @@ window.MCC_TRANSLATIONS = {
         campus_btn_programs: { en: "Explore Programs", fr: "Explorer les programmes" },
 
         leadership_kicker: { en: "Our People", fr: "Notre équipe" },
-        leadership_title: { en: "Meet Our Leadership Team", fr: "Rencontrez notre équipe de direction" },
+        leadership_title: { en: "The MCC Team", fr: "L'équipe MCC" },
+        team_admin: { en: "Administration", fr: "Administration" },
+        team_academic: { en: "Academic", fr: "Académique" },
         leadership_intro: { en: "Meet the people who guide MCC's academic programs, student experience, and college operations.", fr: "Découvrez les personnes qui dirigent les programmes, l'expérience étudiante et les activités du collège." },
         leadership_harman_title: { en: "College Director", fr: "Directeur du collège" },
         leadership_kris_title: { en: "Senior Educational Administrator, SEA", fr: "Administrateur principal de l'enseignement, SEA" },
