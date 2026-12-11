@@ -47,6 +47,7 @@ test('only https photo links are used', () => {
 test('the About page has a fallback card for both groups and loads team.js', () => {
     const html = fs.readFileSync(path.join(__dirname, '../about.html'), 'utf8');
     assert.match(html, /data-team-section/);
+    assert.match(html, /data-team-groups/);
     for (const group of ['admin', 'academic']) {
         const block = html.split(`data-team-group="${group}"`)[1].split('data-team-group=')[0];
         assert.ok((block.match(/class="leadership-card"/g) || []).length >= 1, group);

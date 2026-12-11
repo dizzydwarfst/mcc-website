@@ -1,10 +1,12 @@
 /**
- * The MCC Team — the people on the About page (#leadership), in two groups.
+ * The MCC Team — the people on the About page (#leadership), in groups.
  *
- * Staff edit the team in the MCC Portal (Events → MCC Team). This script reads
- * the visible people from the portal's public endpoint and draws each group's
- * cards. The HTML already carries the team as it was when the page was last
- * published, so a visitor still sees it if the portal cannot be reached.
+ * Staff edit the team in the MCC Portal (Website Content → MCC Team), groups
+ * included. This script reads the visible people from the portal's public
+ * endpoint and draws one block per group, stacked in the order staff set;
+ * a group with nobody visible in it is left out. The HTML already carries the
+ * team as it was when the page was last published, so a visitor still sees it
+ * if the portal cannot be reached.
  *
  * Every value from the portal is set as text, never as HTML. A job title or bio
  * with a French version shows it when the visitor switches to French, and the
@@ -136,22 +138,24 @@
             return article;
         }
 
+        function groupBlock(group, lang) {
+            const block = el('div', 'team-group');
+            block.dataset.teamGroup = group.id;
+            block.appendChild(el('h3', 'team-group-title', group.label));
+            const grid = el('div', 'leadership-grid');
+            group.members.forEach((m) => grid.appendChild(card(m, lang)));
+            block.appendChild(grid);
+            return block;
+        }
+
         function render(section, data) {
+            const container = section.querySelector('[data-team-groups]');
+            if (!container) return;
             const lang = language();
-            const groups = groupsFor(data, lang);
-            let shown = 0;
-            groups.forEach((group) => {
-                const node = section.querySelector(`[data-team-group="${group.id}"]`);
-                if (!node) return;
-                const grid = node.querySelector('[data-team-grid]');
-                const heading = node.querySelector('[data-team-heading]');
-                if (heading && group.label) heading.textContent = group.label;
-                if (grid) grid.replaceChildren(...group.members.map((m) => card(m, lang)));
-                node.hidden = group.members.length === 0;
-                shown += group.members.length;
-            });
+            const groups = groupsFor(data, lang).filter((group) => group.members.length);
+            container.replaceChildren(...groups.map((group) => groupBlock(group, lang)));
             // Staff hid everyone: leave the whole section off rather than show an empty heading.
-            section.hidden = shown === 0;
+            section.hidden = groups.length === 0;
         }
 
         async function load() {
