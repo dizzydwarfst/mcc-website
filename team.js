@@ -190,6 +190,20 @@
             }
         }
 
+        // Arriving from the "The MCC Team" menu link: the browser jumps to the
+        // section early, then images above it finish loading and push it down.
+        // Settle on it once the page has loaded, unless the visitor has moved on.
+        function settleOnTeam() {
+            if (win.location.hash !== '#leadership') return;
+            const section = doc.getElementById('leadership');
+            if (!section || section.hidden) return;
+            const offset = parseFloat(win.getComputedStyle(section).scrollMarginTop) || 0;
+            const drift = section.getBoundingClientRect().top - offset;
+            if (Math.abs(drift) > 2 && Math.abs(drift) < win.innerHeight) section.scrollIntoView({ block: 'start' });
+        }
+        if (doc.readyState === 'complete') settleOnTeam();
+        else win.addEventListener('load', settleOnTeam, { once: true });
+
         if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
         else init();
     }

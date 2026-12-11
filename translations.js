@@ -55,6 +55,7 @@ window.MCC_TRANSLATIONS = {
         nav_living_vancouver: { en: "Living in Vancouver", fr: "Vivre à Vancouver" },
         nav_community: { en: "Community Integration", fr: "Intégration communautaire" },
         nav_newsletter: { en: "Newsletter", fr: "Infolettre" },
+        nav_mcc_team: { en: "The MCC Team", fr: "L'équipe MCC" },
         footer_news_newsletter: { en: "News & Newsletter", fr: "Nouvelles et infolettre" },
         nav_order_document: { en: "Order Document", fr: "Commander un document" },
 

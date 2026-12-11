@@ -936,6 +936,28 @@ document.addEventListener('DOMContentLoaded', () => {
                 .find((dropdown) => [...dropdown.querySelectorAll(':scope > a[href]')]
                     .some((candidate) => cleanPath(candidate.getAttribute('href')) === '/about'));
             const aboutMenu = aboutDropdown?.querySelector(':scope > .dropdown-content');
+
+            // "The MCC Team" follows About Overview: the About page, scrolled to the team.
+            if (aboutMenu && !aboutMenu.querySelector('a[data-nav-team]')) {
+                const language = document.body.dataset.lang === 'fr' ? 'fr' : 'en';
+                const teamLink = document.createElement('a');
+                teamLink.href = '/about#leadership';
+                teamLink.dataset.navTeam = '';
+                teamLink.setAttribute('data-i18n', 'common.nav_mcc_team');
+                teamLink.textContent = window.MCC_TRANSLATIONS?.common?.nav_mcc_team?.[language] || 'The MCC Team';
+                // Already on the About page: the browser only scrolls, so close
+                // the phone menu that would otherwise stay open over the team.
+                teamLink.addEventListener('click', () => {
+                    if (cleanPath(window.location.href) !== '/about') return;
+                    navigation.classList.remove('active');
+                    document.querySelector('.mobile-menu-btn')?.classList.remove('active');
+                    document.querySelectorAll('.dropdown-content.show').forEach((c) => c.classList.remove('show'));
+                });
+                const overview = [...aboutMenu.querySelectorAll('a[href]')]
+                    .find((candidate) => cleanPath(candidate.getAttribute('href')) === '/about');
+                if (overview) overview.after(teamLink);
+                else aboutMenu.prepend(teamLink);
+            }
             if (aboutMenu && ![...aboutMenu.querySelectorAll('a[href]')]
                 .some((candidate) => cleanPath(candidate.getAttribute('href')) === '/newsletter')) {
                 const language = document.body.dataset.lang === 'fr' ? 'fr' : 'en';
